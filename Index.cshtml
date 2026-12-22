@@ -1,0 +1,75 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "AI Demo";
+}
+
+<div class="container mt-4">
+    <h1>AI Demo</h1>
+
+    <hr />
+
+    <h2>AI Image Generation</h2>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="prompt" class="form-label">
+                Describe the image
+            </label>
+
+            <input id="prompt"
+                   name="Prompt"
+                   class="form-control"
+                   placeholder="Example: a futuristic city skyline at sunset"
+                   value="@Model.Prompt" />
+        </div>
+
+        <button type="submit"
+                asp-page-handler="GenerateImage"
+                class="btn btn-primary">
+            Generate Image
+        </button>
+    </form>
+
+    <div class="mt-4">
+        <img src="@Model.GeneratedImageUrl"
+             alt="Generated image"
+             class="img-fluid border rounded"
+             style="max-height: 420px;" />
+    </div>
+
+    <hr class="my-4" />
+
+    <h2>GPT-5 Text Generation</h2>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="textPrompt" class="form-label">
+                Enter your question
+            </label>
+
+            <textarea id="textPrompt"
+                      name="TextPrompt"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Ask GPT-5 anything...">@Model.TextPrompt</textarea>
+        </div>
+
+        <button type="submit"
+                asp-page-handler="GenerateText"
+                class="btn btn-success">
+            Generate Text
+        </button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.TextAnswer))
+    {
+        <div class="mt-4">
+            <h3>GPT-5 Answer</h3>
+
+            <div class="border rounded p-3">
+                @Model.TextAnswer
+            </div>
+        </div>
+    }
+</div>
